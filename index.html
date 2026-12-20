@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Posto de Combustível | Gestão de estoque</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <button class="brand" data-page="dashboard" aria-label="Posto de Combustível - Supervisório">
+                <span class="brand-icon">PC</span>
+                <span>Posto de Combustível<small>Gestão de estoque</small></span>
+            </button>
+            <nav aria-label="Menu principal">
+                <button class="nav active" data-page="dashboard"><span aria-hidden="true">◫</span>Supervisório</button>
+                <button class="nav" data-page="pedidos"><span aria-hidden="true">▤</span>Pedidos</button>
+                <button class="nav" data-page="fornecedores"><span aria-hidden="true">◎</span>Fornecedores</button>
+            </nav>
+            <div class="sidebar-bottom">
+                <span class="connection" id="conexao">Conectando à API</span>
+                <a href="http://127.0.0.1:5000/openapi/swagger" target="_blank" rel="noopener">Documentação API ↗</a>
+                <small>Ambiente de simulação</small>
+            </div>
+        </aside>
+        <main>
+            <header class="topbar">
+                <div class="page-heading">
+                    <span class="eyebrow">CONTROLE OPERACIONAL</span>
+                    <h1 id="titulo">Supervisório</h1>
+                    <p id="subtitulo">Acompanhamento de estoque em tempo real.</p>
+                </div>
+                <div class="clock-box">
+                    <span class="clock-label">RELÓGIO SIMULADO · BRASÍLIA</span>
+                    <strong id="relogio">—</strong>
+                    <div><span id="sim-status" class="sim-status paused">Simulador parado</span><span class="speed">900×</span></div>
+                    <button type="button" id="controle-simulador" class="button primary sim-control" disabled>Iniciar simulador</button>
+                </div>
+            </header>
+            <div class="notice" id="aviso" role="status" hidden></div>
+            <section id="conteudo" aria-label="Conteúdo principal"></section>
+            <footer>Posto de Combustível · MVP de gestão de estoque</footer>
+        </main>
+    </div>
+
+    <dialog id="modal" aria-labelledby="modal-titulo">
+        <form id="modal-form">
+            <div class="modal-header">
+                <div><h2 id="modal-titulo"></h2><p id="modal-subtitulo"></p></div>
+                <button type="button" class="icon-button" id="modal-fechar" aria-label="Fechar">×</button>
+            </div>
+            <div class="modal-body" id="modal-corpo"></div>
+            <div class="notice error modal-error" id="modal-erro" role="alert" hidden></div>
+            <div class="modal-actions">
+                <button type="button" class="button secondary" id="modal-cancelar">Cancelar</button>
+                <button type="submit" class="button primary" id="modal-salvar">Salvar</button>
+            </div>
+        </form>
+    </dialog>
+    <script src="js/api.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/fornecedores.js"></script>
+    <script src="js/pedidos.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
